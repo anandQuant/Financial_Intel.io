@@ -9,9 +9,10 @@ SCHEMA_FILE = Path(__file__).resolve().parent.parent / "schema.sql"
 
 
 def connect() -> psycopg.Connection:
-    url = os.environ.get("DATABASE_URL")
+    # Prefer Neon's direct connection: psycopg's prepared statements can fail through the pooler.
+    url = os.environ.get("DATABASE_URL_UNPOOLED") or os.environ.get("DATABASE_URL")
     if not url:
-        raise SystemExit("DATABASE_URL is not set: copy .env.example to .env and paste your Neon connection string.")
+        raise SystemExit("DATABASE_URL is not set: run `neon init`, or copy .env.example to .env and paste your Neon connection string.")
     return psycopg.connect(url)
 
 

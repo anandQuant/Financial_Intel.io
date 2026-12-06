@@ -12,3 +12,4 @@ __pycache__/
 *.dump
 *.sql.gz
 data/
+.neon
