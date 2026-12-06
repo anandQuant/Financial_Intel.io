@@ -1,0 +1,14 @@
+# Secrets: database password and API key live here, never in git
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data stays out of the repo: filings, exports and database dumps
+*.pdf
+*.csv
+*.dump
+*.sql.gz
+data/

@@ -1,0 +1,12 @@
+[project]
+name = "financial-intel"
+version = "0.1.0"
+description = "Supplier and customer relationship map built from public filings, with the evidence behind every link"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.17",
+    "psycopg[binary]>=3.2",
+    "pymupdf>=1.24",
+    "python-dotenv>=1.0",
+]
